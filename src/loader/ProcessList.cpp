@@ -465,7 +465,7 @@ std::pair<std::string, std::string> GetEQGameVersionStrings(const std::string& P
 	GetFileSizeEx(hSourceFile, &fileSize);
 	size_t size = static_cast<size_t>(fileSize.QuadPart);
 
-	HANDLE hMapFile = CreateFileMappingA(hSourceFile, nullptr, PAGE_READONLY, 0, 0, "MQ2LoaderEQGameMappedFile");
+	HANDLE hMapFile = CreateFileMappingA(hSourceFile, nullptr, PAGE_READONLY, 0, 0, nullptr);
 	if (hMapFile == nullptr)
 	{
 		CloseHandle(hSourceFile);
